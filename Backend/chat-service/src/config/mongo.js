@@ -18,7 +18,7 @@ async function connectMongo() {
       retryWrites: true,
 
       // debugging only (remove later if not needed)
-      // tlsAllowInvalidCertificates: true,
+      tlsAllowInvalidCertificates: true,
     };
 
     await mongoose.connect(uri, opts);

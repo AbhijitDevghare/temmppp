@@ -82,13 +82,16 @@ async function getLatestPosts(userId) {
   //   }
   // }
 
+  console.log("GETLATEST POSTS : ")
   // 2️⃣ Fallback to DB
-  if (!posts.length) {
+  // if (!posts.length) {
     posts = await Post.findAll({
       order: [["createdAt", "DESC"]],
       limit: 20,
     });
-  }
+  // }
+
+
 
   // 3️⃣ Mark seen posts
   const seen = await SeenPost.findAll({

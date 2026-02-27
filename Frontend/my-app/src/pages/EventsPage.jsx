@@ -94,11 +94,11 @@ export default function EventPage() {
             </svg>
           </div>
           <h2 className="text-2xl font-bold text-white mb-4">Oops! Something went wrong</h2>
-          <p className="text-red-300 mb-6">{error}</p>
-          <button
+          <p className="text-red-300 mb-6">{error?.message || error}</p> 
+                   <button
             onClick={() => dispatch(fetchEvents())}
             className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105"
-          >
+          > 
             Try Again
           </button>
         </div>

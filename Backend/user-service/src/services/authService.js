@@ -4,7 +4,7 @@ const { User } = require('../models'); // Sequelize model
 const AppError = require('../utils/error.utils');
 const { uploadUserAvatar } = require('../middleware/uploadUserAvatar');
 require('dotenv').config();
-const EventPublisher = require("../rabbitmq/publisher.js");
+// const EventPublisher = require("../rabbitmq/publisher.js");
 const FollowService = require('./followsService.js');
 const generateOtp = require("../utils/generateOtp.js")
 const sendSms= require("../utils/sendSms.js")
@@ -54,17 +54,17 @@ async function signup(dto,file) {
   });
 
     // --------------------------------//  Code to publish to rabbimq //---------------------------------
-          await EventPublisher.publish("user.created", {
-          id: user.id,
-          email: user.email,
-          username: user.username,
-          name: user.name,
-          role: user.role,
-          contactNumber: user.contactNumber,
-          avatarUrl: user.avatarUrl,
-          bio: user.bio,
-          createdAt: user.createdAt,
-        });
+        //   await EventPublisher.publish("user.created", {
+        //   id: user.id,
+        //   email: user.email,
+        //   username: user.username,
+        //   name: user.name,
+        //   role: user.role,
+        //   contactNumber: user.contactNumber,
+        //   avatarUrl: user.avatarUrl,
+        //   bio: user.bio,
+        //   createdAt: user.createdAt,
+        // });
     // ---------------------------------------------------------------------------------------//
        return user;
 }
@@ -214,15 +214,15 @@ async function verifyToken(token) {
       });
 
       // Publish user created event
-      await EventPublisher.publish("user.created", {
-        id: user.id,
-        email: user.email,
-        username: user.username,
-        name: user.name,
-        role: user.role,
-        avatarUrl: user.avatarUrl,
-        createdAt: user.createdAt,
-      });
+      // await EventPublisher.publish("user.created", {
+      //   id: user.id,
+      //   email: user.email,
+      //   username: user.username,
+      //   name: user.name,
+      //   role: user.role,
+      //   avatarUrl: user.avatarUrl,
+      //   createdAt: user.createdAt,
+      // });
     } else if (!user.googleId) {
       // Link Google ID if user exists but not linked
       user.googleId = googleId;
